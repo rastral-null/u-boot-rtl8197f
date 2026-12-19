@@ -1,0 +1,7 @@
+TRANSERV TS-7022 BOARD
+S:	Maintained
+F:	board/realtek/ts7022/
+F:	arch/mips/mach-rtl819x/
+F:	include/configs/ts7022.h
+F:	configs/ts7022_defconfig
+F:	arch/mips/dts/transerv,ts7022.dts

@@ -119,6 +119,14 @@ config AG7XXX
 	  This driver supports the Atheros AG7xxx Ethernet MAC. This MAC is
 	  present in the Atheros AR7xxx, AR9xxx and QCA9xxx MIPS chips.
 
+config RTL8197F_ETH
+	bool "Realtek RTL8197F Ethernet MAC and TS-7022 switch glue"
+	depends on ARCH_RTL819X && DM_ETH
+	help
+	  This driver supports the Ethernet MAC on the Realtek RTL8197F
+	  SoC together with the internal switch core bridge and the external
+	  RTL8367RB-VB switch on the TRANSERV TS-7022 board.
+
 config MDIO_AIROHA
 	bool "Airoha AN7583 MDIO interface support"
 	depends on DM_MDIO

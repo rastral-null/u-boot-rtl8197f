@@ -63,6 +63,20 @@ config ARCH_BMIPS
 	select SYSRESET
 	imply CMD_DM
 
+config ARCH_RTL819X
+	bool "Support Realtek MIPS router platforms"
+	select HAS_FIXED_TIMER_FREQUENCY
+	select DISPLAY_CPUINFO
+	select DM
+	select DM_SERIAL
+	select MIPS_TUNE_24KC
+	select OF_CONTROL
+	select SUPPORTS_CPU_MIPS32_R2
+	select SUPPORT_LITTLE_ENDIAN
+	select SYS_MIPS_CACHE_INIT_RAM_LOAD
+	select SUPPORT_SPL
+	imply CMD_DM
+
 config ARCH_MTMIPS
 	bool "Support MediaTek MIPS platforms"
 	select HAS_FIXED_TIMER_FREQUENCY
@@ -201,6 +215,7 @@ source "arch/mips/mach-mscc/Kconfig"
 source "arch/mips/mach-bmips/Kconfig"
 source "arch/mips/mach-jz47xx/Kconfig"
 source "arch/mips/mach-pic32/Kconfig"
+source "arch/mips/mach-rtl819x/Kconfig"
 source "arch/mips/mach-mtmips/Kconfig"
 source "arch/mips/mach-octeon/Kconfig"
 

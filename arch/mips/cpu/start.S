@@ -143,12 +143,14 @@ reset:
 	and	t0, t0, MIPS_EBASE_CPUNUM
 #endif
 
+#ifndef CONFIG_SOC_RTL8197F
 	/* Hang if this isn't the first CPU in the system */
 2:	beqz	t0, 4f
 	 nop
 3:	wait
 	b	3b
 	 nop
+#endif
 
 	/* Init CP0 Status */
 4:	mfc0	t0, CP0_STATUS

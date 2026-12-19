@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * TRANSERV TS-7022 (Realtek RTL8197F-VG) U-Boot device tree.
+ */
+
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	model = "TRANSERV TS-7022";
+	compatible = "transerv,ts7022", "realtek,rtl8197f-soc";
+
+	aliases {
+		serial0 = &uart0;
+		spi0 = &spi0;
+		ethernet0 = &ethernet;
+	};
+
+	chosen {
+		stdout-path = "serial0:38400n8";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x08000000>;
+	};
+
+	syscon@18000000 {
+		compatible = "syscon";
+		reg = <0x18000000 0x1000>;
+	};
+
+
+	spi0: spi@18143000 {
+		compatible = "realtek,sheipa-spi";
+		reg = <0x18143000 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		clock-frequency = <100000000>;
+		status = "okay";
+
+		spi-flash@0 {
+			compatible = "jedec,spi-nor";
+			reg = <0>;
+			spi-max-frequency = <15000000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+		};
+	};
+
+	gpio0: gpio@18003500 {
+		compatible = "realtek,rtl8197f-gpio", "realtek,otto-gpio";
+		reg = <0x18003500 0x1c>;
+	};
+
+	gpio1: gpio@1800351c {
+		compatible = "realtek,rtl8197f-gpio", "realtek,otto-gpio";
+		reg = <0x1800351c 0x1c>;
+	};
+
+	ethernet: ethernet@18010000 {
+		compatible = "realtek,rtl8197f-eth";
+		reg = <0x18010000 0x200>, <0x1b800000 0x10000>;
+		reg-names = "mac", "switch";
+		status = "okay";
+	};
+
+	uart0: serial@18147000 {
+		compatible = "ns16550a";
+		reg = <0x18147000 0x100>;
+		reg-shift = <2>;
+		reg-io-width = <4>;
+		clock-frequency = <100000000>;
+		status = "okay";
+	};
+};

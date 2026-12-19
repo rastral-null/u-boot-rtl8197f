@@ -472,6 +472,15 @@ config RENESAS_RPC_SPI
 	  on Renesas R-Car Gen3 SoCs. This uses driver model and requires a
 	  device tree binding to operate.
 
+config RTL819X_SHEIPA_SPI
+	bool "Realtek RTL819X Sheipa SPI driver"
+	depends on ARCH_RTL819X
+	select SPI_MEM
+	help
+	  Enable the Realtek RTL8197F Sheipa SPI controller driver.  This
+	  driver supports single-bit SPI NOR flash access through the
+	  spi-mem interface and requires a device tree binding.
+
 config ROCKCHIP_SFC
 	bool "Rockchip SFC Driver"
 	select BOUNCE_BUFFER

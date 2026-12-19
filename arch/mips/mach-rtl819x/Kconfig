@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: GPL-2.0+
+
+menu "Realtek MIPS platforms"
+	depends on ARCH_RTL819X
+
+config SYS_MALLOC_F_LEN
+	default 0x1000
+
+config SYS_DCACHE_SIZE
+	default 32768
+
+config SYS_DCACHE_LINE_SIZE
+	default 32
+
+config SYS_ICACHE_SIZE
+	default 65536
+
+config SYS_ICACHE_LINE_SIZE
+	default 32
+
+config MAX_MEM_SIZE
+	int
+	default 128 if SOC_RTL8197F
+
+config SOC_RTL8197F
+	bool
+	default y if ARCH_RTL819X
+	help
+	  This supports the Realtek RTL8197F router SoC (MIPS 24Kc,
+	  little-endian, integrated switch core and DDR2 controller).
+
+if SOC_RTL8197F
+
+config SYS_SOC
+	default "rtl8197f"
+
+config SYS_MIPS_TIMER_FREQ
+	default 500000000
+
+choice
+	prompt "Board select"
+
+config TARGET_TS7022
+	bool "TRANSERV TS-7022"
+	help
+	  The TRANSERV TS-7022 is a router based on the Realtek
+	  RTL8197F-VG SoC with 128 MiB DDR2, 16 MiB SPI NOR flash,
+	  an RTL8367RB-VB switch and a PCIe RTL8812FE 5 GHz radio.
+
+endchoice
+
+endif
+
+config RTL8197F_SPL_TEST
+	bool "RTL8197F SPL bring-up self-test (halt after DDR/copy check)"
+	depends on SPL
+	help
+	  Test-only option: verify DDR2 initialization and raw flash copy,
+	  print diagnostics and halt instead of jumping to main U-Boot.
+
+source "board/realtek/ts7022/Kconfig"
+
+endmenu
